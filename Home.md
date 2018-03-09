@@ -23,13 +23,15 @@ P AAAABBBB.. CCCCDDDD..
 
 ## One more task ?
 With 5 tasks and 4 threads, you get the following:
-```# placement 5 4 --ascii-art
+```
+$ placement 5 4 --ascii-art
 ERROR - One task is straddling two sockets ! Please lower the number of tasks/node, max is 4
 ```
 
 In "scatter mode" (the default), placement does not let you put one task straddling between several sockets. 
 However you can force him to do so:
-```# placement 4 4 --ascii-art --mode=compact
+```
+$ placement 4 4 --ascii-art --mode=compact
   S0-------- S1-------- 
 P AAAABBBBCC CCDDDDEEEE
 ```
@@ -38,7 +40,8 @@ In "compact mode", the socket boundaries are ignored.
 
 ## Using hyperthreading
 You can add processes, even in scatter mode, if you accept using hyperthreading:
-```# placement 5 4 --ascii-art --hyper
+```
+$ placement 5 4 --ascii-art --hyper
   S0-------- S1-------- 
 P AABBCC.... DDEE...... 
 L AABBCC.... DDEE......
@@ -46,27 +49,31 @@ L AABBCC.... DDEE......
 Processes are grouped to let them use as few physical cores as possible.
 
 You can group the tasks in a different way, using 4 physical cores per task and affecting two different tasks to both threads of a physical core:
-```# placement 5 4 --ascii-art --hyper --mode=scatter_block
+```
+$ placement 5 4 --ascii-art --hyper --mode=scatter_block
   S0-------- S1-------- 
 P AAAAEEEE.. BBBB...... 
 L CCCC...... DDDD......
 ```
 With 8 tasks:
 
-```# placement 8 4 --ascii-art --hyper --mode=scatter_block
+```
+$ placement 8 4 --ascii-art --hyper --mode=scatter_block
   S0-------- S1-------- 
 P AAAAEEEE.. BBBBFFFF..
 L CCCCGGGG.. DDDDHHHH..
 ```
 In compact mode, we try to minimize the number of sockets used:
-```# placement 5 4 --ascii-art --hyper --mode=compact
+```
+$ placement 5 4 --ascii-art --hyper --mode=compact
   S0-------- S1-------- 
 P AABBCCDDEE .......... 
 L AABBCCDDEE .......... 
 ```
 In compact mode, you can also consider that the hyperthreading is just an economic way of getting ore cores, without bothering about distinction between logical versus physical cores:
 
-```# placement 6 4 --ascii-art --hyper --mode=compact --hyper_as
+```
+$ placement 6 4 --ascii-art --hyper --mode=compact --hyper_as
   S0-------- S1-------- 
 P AAAABBBBCC FFFF...... 
 L CCDDDDEEEE .......... 
@@ -76,14 +83,16 @@ Or course, the previous commands are useful to understand what will happen, but 
 
 ### Using srun
 srun is a program belonging to slurm, it is used to launch programs:
-```# placement 8 4 --srun
+```
+$ placement 8 4 --srun
 --cpu_bind=mask_cpu:0x300003,0xc0000c,0x3000030,0xc0000c0,0xc0000c00,0x300003000,0xc0000c000,0x3000030000
 ```
 Launching the program with the correct srun option is thus as easy as:
 ```srun $(placement 8 4 --srun) my_program```
 
 ### Using numactl
-```placement 8 4 --numactl
+```
+$ placement 8 4 --numactl
 --physcpubind=0-1,20-21,2-3,22-23,4-5,24-25,6-7,26-27,10-11,30-31,12-13,32-33,14-15,34-35,16-17,36-37
 ```
 This time launching the program is wirtten as follows:
