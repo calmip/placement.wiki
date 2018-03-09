@@ -15,7 +15,8 @@ For `placement`, your laptop is now a server with two sockets, each socket havin
 ## First run
 Imagine you want to run a job with 4 tasks, each task has 4 threads. How to place the threads on the cores ?
 
-```$ placement 4 4 --ascii-art
+```
+$ placement 4 4 --ascii-art
   S0-------- S1-------- 
 P AAAABBBB.. CCCCDDDD..
 ```
