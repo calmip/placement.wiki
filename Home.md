@@ -4,7 +4,7 @@ This page explains how to do a quick test to see if placement can be interesting
 
 ## Configuring placement on your laptop:
 
-Install placement as explained in the INSTALL.txt, then edit the configuration file 
+Install placement as explained in INSTALL.txt, then edit the configuration file 
 (`$PLACEMENT_ROOT/etc/placement.conf`) and put at the end of the file:
 `laptop_hostname:    vendor1`
 where laptop_hostname should be replaced by your laptop hostname.
