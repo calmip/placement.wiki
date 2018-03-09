@@ -68,11 +68,21 @@ In compact mode, you can also consider that the hyperthreading is just an econom
 P AAAABBBBCC FFFF...... 
 L CCDDDDEEEE .......... 
 ``` 
-To use a given configuration in your script, you just have to replace --ascii-art or --human with --srun 
-and call srun with placement. Here, we chose the second configuration:
+## Controlling the placement when launching jobs
+Or course, the previous commands are useful to understand what will happen, but they cannot be used to really start a job. Let's suppose that your want to run a job with 8 tasks, 4 threads/task, in scatter (default) mode.
 
-srun $(placement 4 4 --srun --hyper) my_executable
+### Using srun
+srun is a program belonging to slurm, it is used to launch programs:
+```# placement 8 4 --srun
+--cpu_bind=mask_cpu:0x300003,0xc0000c,0x3000030,0xc0000c0,0xc0000c00,0x300003000,0xc0000c000,0x3000030000
+```
+Launching the program with the correct srun option is thus as easy as:
+```srun $(placement 8 4 --srun) my_program```
 
-This will generate and execute the awful command:
+### Using numactl
+```placement 8 4 --numactl
+--physcpubind=0-1,20-21,2-3,22-23,4-5,24-25,6-7,26-27,10-11,30-31,12-13,32-33,14-15,34-35,16-17,36-37
+```
+This time launching the program is wirtten as follows:
+```numactl $(placement 8 4 --numactl) my_program```
 
-srun --cpu_bind=mask_cpu:0x300003,0xc0000c,0xc0000c00,0x300003000 my_executable
