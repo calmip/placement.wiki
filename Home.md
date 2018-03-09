@@ -6,8 +6,9 @@ This page explains how to do a quick test to see if placement can be interesting
 
 Install placement as explained in INSTALL.txt, then edit the configuration file 
 (`$PLACEMENT_ROOT/etc/placement.conf`) and put at the end of the file:
-```laptop_hostname:    vendor1
-```
+
+`laptop_hostname:    vendor1`
+
 where laptop_hostname should be replaced by your laptop hostname.
 For `placement`, your laptop is now a server with two sockets, each socket having 10 cores with hyperthreading (2 threads/core).
 
