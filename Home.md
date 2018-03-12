@@ -1,6 +1,6 @@
 # How to do a quick test ?
 
-This page explains how to do a quick test to see if placement can be interesting for you. You do not need to have a supercomputer to test placement, just your (gnu/linux) laptop is enough !
+This page explains how to do a quick test to see if placement can be interesting for you. You do not need a supercomputer to execute the commands described here, just your (gnu/linux) laptop is enough !
 
 ## Configuring placement on your laptop:
 
