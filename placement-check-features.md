@@ -19,7 +19,7 @@ This output shows in a semi-graphical way the placement of your job:
 * The other two columns symbolize both sockets. You even see the cores numbering (top of figure)
 * The last two columns show the CPU utilization of each thread, as well as the memory used.
 
-## Checking my job, also the memory consumption
+## Checking my job, with process memory consumption
 To check also the memory placement, type:
 
 `placement --checkme --memory`
