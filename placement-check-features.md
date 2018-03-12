@@ -8,7 +8,7 @@ To check the job you are currently running, you just have to type:
 
 `placement --checkme`
 
-placement returns the following, showing the your job is not quite correctly placed:
+placement returns the following, showing the your job is not correctly placed:
 
 [[images/checkme1.png]]
 
@@ -18,6 +18,8 @@ This output shows in a semi-graphical way the placement of your job:
 * The third columns shows the Threads Id, and the threads belonging to the same process are grouped in consecutive lines.
 * The other two columns symbolize both sockets. You even see the cores numbering (top of figure)
 * The last two columns show the CPU utilization of each thread, as well as the memory used.
+
+Furthermore, placement warns you about several tasks overlapping, i.e. several tasks (or processes) use the same cores. You see that the CPU utilization is not very good (< 50%), as each CPU is shared by two processes.
 
 ## Checking my job, with process memory consumption
 To check also the memory placement, type:
@@ -29,8 +31,27 @@ To check also the memory placement, type:
 The output is the same as previously shown, but a few lines are added in the bottom: they represent the distribution on both sockets of the memory used by the processes. In this particularly case, this picture is not really informational, because each process uses very few memory. 
 
 ## Checking my job, with process memory placement
-It is possible to improve previous picture, showing the memory placement, i.e. how much memory consumed by the process is taken from the banks connected to socket 0 or to socket 1. of course, to get better performance processes should use memory banks of socket 0 if their threads run on socket 0, and memory banks of socket 1 if their threads run on socket 1. The following picture shows that memory placement is correct:
+It is possible to improve previous picture, showing the memory placement, i.e. how much memory consumed by the process is taken from the banks connected to socket 0 or to socket 1. of course, to get better performance processes should use memory banks of socket 0 if their threads run on socket 0, and memory banks of socket 1 if their threads run on socket 1. The following picture shows that memory placement also is far from optimal:
 
 `placement --checkme --memory --mem_proc`
 
 [[images/checkme3.png]]
+
+## How to improve this placement ?
+The job was ran using slurm, the last line of the sbatch script is:
+
+`srun   ./exec_50k.x`
+
+If you replace this line by this one:
+
+`srun $(placement) ./exec_50k.x`
+
+and if you call placement again to check:
+
+`placement --checkme --memory --check_proc`
+
+you get:
+
+[[images/checkme4.png]]
+
+showing this time a correct placement. This is a really success story, as in the first case your job lasted **122s**, and in the last case it lasted **78s**, leading thus to **a 36% improvement !**
