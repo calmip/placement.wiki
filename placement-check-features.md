@@ -31,30 +31,20 @@ To check also the memory placement, type:
 
 [[images/checkme2.png]]
 
-The output is the same as previously shown, but a few lines are added in the bottom: they represent the distribution on both sockets of the memory used by the processes. In this particularly case, this picture is not really informational, because each process uses very few memory. 
-
-## Checking my job, with process memory placement
-It is possible to improve previous picture, showing the memory placement, i.e. how much memory consumed by the process is taken from the banks connected to socket 0 or to socket 1. of course, to get better performance processes should use memory banks of socket 0 if their threads run on socket 0, and memory banks of socket 1 if their threads run on socket 1. The following picture shows that memory placement also is far from optimal:
-
-`placement --checkme --memory --mem_proc`
-
-[[images/checkme3.png]]
+The output is the same as previously shown, but a few lines are added in the bottom: they represent the distribution on both sockets of the memory used by the processes. We see that the processes A and B run on socket 0 and use for their data the memory banks connected to socket 0 also. Processes C and D run on socket 1 and use for their data the memory banks connected to soket 1. Thus the memory placement is nearly optimal (nearly, because one thread of C runs on socket 0).
 
 ## How to improve this placement ?
-The job was ran using slurm, the last line of the sbatch script is:
+This is explained in the next chapter. Let's just say the you ca replace following line of your sbatch script:
 
 `srun   ./exec_50k.x`
 
-If you replace this line by this one:
+with:
 
 `srun $(placement) ./exec_50k.x`
 
-and if you call placement again to check:
+and the placement of your threads is now perfect:
 
-`placement --checkme --memory --check_proc`
-
-you get:
+`placement --checkme --memory`
 
 [[images/checkme4.png]]
 
-showing this time a correct placement. This is a really success story, as in the first case your job lasted **122s**, and in the last case it lasted **78s**, leading thus to **a 36% improvement !**
