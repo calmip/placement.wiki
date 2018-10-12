@@ -46,5 +46,5 @@ and the placement of your threads is now perfect:
 
 `placement --checkme --memory`
 
-[[images/checkme4.png]]
+[[images/checkme3.png]]
 
