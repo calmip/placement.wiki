@@ -1,14 +1,16 @@
 # Using placement to check your running jobs
-You need an HPC server or cluster. Please start a job with several processes and preferably several threads by process. If using a cluster, your job may run on a single node.
+You need an HPC server or cluster. Please start a job with several processes and preferably several threads by process. If using a cluster, your job may run on a single node. But you can also use a multi-user server.
 
-**slurm** should be installed on the server, and you should have an **ssh access on the compute node** (this not always obvious on a cluster).
+If using a server, you could be connected via ssh to the node. If using a cluster, you are generally connected to the front node: **you must be able to access the compute node to check your running jobs** (this is not always obvious on a cluster).
+
+On a cluster, you generally use a job scheduler. Placement runs out-of-the-box with the slurm job scheduler. However it is possible and to difficult to complete Placement if to let it run with other job schedulers.
 
 ## Checking my job
 To check the job you are currently running, you just have to type:
 
 `placement --checkme`
 
-placement returns the following, showing the your job is not correctly placed:
+placement returns the following, showing in this case that your job is not correctly placed:
 
 [[images/checkme1.png]]
 
