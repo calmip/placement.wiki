@@ -11,7 +11,8 @@ To check the job you are currently running, you just have to type:
 
 `placement --checkme`
 
-placement returns the following:
+placement returns the following:file:///home/manu/TMP/checkme1.png
+
 
 [[images/checkme1.png]]
 
