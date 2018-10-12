@@ -1,6 +1,21 @@
 # Are your GPUs working ?
-Placement may check jobs running on servers equipped with GPUs. The following show a general view of a hybrid code, mpi+openmp, running on the CPU and on the 4 GPUs connected to both sockets (2 GPUs connected to socket 0 and 2 GPUs connected to socket 1).
+Placement may check jobs running on servers equipped with GPUs. 
+
+## A code using the CPUs AND the GPUs
+The following show a general view of a hybrid code, mpi+openmp, running on the CPU and on the 4 GPUs connected to both sockets (2 GPUs connected to socket 0 and 2 GPUs connected to socket 1).
 [[images/checkme-gpu1.png]]
 
 Here we have a better view of the GPU section:
 [[images/checkme-gpu2.png]]
+
+You see that the:
+* The 4 GPUs are used.
+* The GPU-Use (as returned by the utility nvidia-smi) is about 35%
+* 16% of the memory of each GPU is used.
+* Each GPU works on 4 processes
+* The GPUs work on the processes executed by the sockets they are connected to (which is a good news !)
+* Each process running on the GPU consumes the same quantity of memory.
+
+## A code running ONLY on the GPUs
+
+Here is another pattern: this code is runs exclusively on the 4 GPUS. The 4 cores of the CPUs are used here only to control the GPUS (send/receive data etc):
