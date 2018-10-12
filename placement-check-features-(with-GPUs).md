@@ -23,6 +23,7 @@ You see that the:
 Here is another pattern: this code runs exclusively on the 4 GPUS. The 4 cores of the CPUs are used here only to control the GPUS (send/receive data etc). This an mpi code, and mpi communication is done directly by the GPUs, using internal inter-GPUs links.
 
 [[images/checkme-gpu3.png]]
+
 Here we see that:
 * The 4 GPUs are used.
 * The GPU-Use (as returned by the utility nvidia-smi) is about 80-90%
