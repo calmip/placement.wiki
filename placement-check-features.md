@@ -43,6 +43,8 @@ with:
 `srun $(placement) ./exec_50k.x`
 
 and the placement of your threads is now perfect:
+* No process is straddling the sockets
+* Both sockets run exactly the same number of threads
 
 `placement --checkme --memory`
 
