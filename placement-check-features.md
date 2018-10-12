@@ -6,13 +6,15 @@ If using a server, you should be connected via ssh to your server. If using a cl
 On a cluster, you generally use a job scheduler. Placement runs out-of-the-box with the slurm job scheduler. However it is possible and not difficult to complete Placement in order to run it with other job schedulers.
 
 ## Checking my job
+Let's suppose that you are running an hybrid program (mpi/openmp), with 4 tasks, 8 cores threads each.
 To check the job you are currently running, you just have to type:
 
 `placement --checkme`
 
-placement returns the following (showing in this case that your job is not correctly placed):
+placement returns the following:
 
 [[images/checkme1.png]]
+
 
 This output shows in a semi-graphical way the placement of your job:
 * The first column shows letters affected to processes: there is one letter/process. This letter is also affected to the threads belonging to this process.
