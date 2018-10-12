@@ -31,5 +31,7 @@ Here we see that:
 * Each GPU works on the 4 processes, but one of the processes uses much mode memory than the other ones. The gpu computes data on the "fat" process, but as it exchanges data with the other processes, it needs I/O buffers, thus the little quantity of memory used on the GPUs for those processes.
 * The "fat" process on each GPU runs on a core of the socket the GPU is connected to. 
 
+***
+Those two examples show that placement can be used to check tha the GPUs on your servers are correctly used.
 
 
