@@ -1,27 +1,28 @@
 # Using placement to check your running jobs
-You need an HPC server or cluster. Please start a job with several processes and preferably several threads by process. If using a cluster, your job may run on a single node. But you can also use a multi-user server.
+You need an HPC server or cluster. Please start a job with several processes and preferably several threads by process. If using a cluster, your job may run on a single node.
 
-If using a server, you could be connected via ssh to the node. If using a cluster, you are generally connected to the front node: **you must be able to access the compute node to check your running jobs** (this is not always obvious on a cluster).
+If using a server, you should be connected via ssh to your server. If using a cluster, you are generally connected to the front node: **you must be able to ssh to the compute node to check your running jobs** (this is not always obvious on a cluster).
 
-On a cluster, you generally use a job scheduler. Placement runs out-of-the-box with the slurm job scheduler. However it is possible and to difficult to complete Placement if to let it run with other job schedulers.
+On a cluster, you generally use a job scheduler. Placement runs out-of-the-box with the slurm job scheduler. However it is possible and not difficult to complete Placement in order to run it with other job schedulers.
 
 ## Checking my job
 To check the job you are currently running, you just have to type:
 
 `placement --checkme`
 
-placement returns the following, showing in this case that your job is not correctly placed:
+placement returns the following (showing in this case that your job is not correctly placed):
 
 [[images/checkme1.png]]
 
 This output shows in a semi-graphical way the placement of your job:
-* The first column shows letters affected to processes: there is one letter/processes. This letter is also affected to the threads belonging to this process.
+* The first column shows letters affected to processes: there is one letter/process. This letter is also affected to the threads belonging to this process.
 * The second column shows the Process Id (as shown using the commands `ps` or `top`
 * The third columns shows the Threads Id, and the threads belonging to the same process are grouped in consecutive lines.
 * The other two columns symbolize both sockets. You even see the cores numbering (top of figure)
 * The last two columns show the CPU utilization of each thread, as well as the memory used.
+There is one line/thread, the threads belonging to the same process are grouped together.
 
-Furthermore, placement warns you about several tasks overlapping, i.e. several tasks (or processes) use the same cores. You see that the CPU utilization is not very good (< 50%), as each CPU is shared by two processes.
+Furthermore, placement warns you about several tasks overlapping, i.e. several tasks (or processes) use the same cores. You see here that the CPU utilization is not very good (< 50%), as each CPU is shared by two processes.
 
 ## Checking my job, with process memory consumption
 To check also the memory placement, type:
