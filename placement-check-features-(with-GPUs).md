@@ -28,7 +28,7 @@ Here we see that:
 * The 4 GPUs are used.
 * The GPU-Use (as returned by the utility nvidia-smi) is about 80-90%
 * 16-19% of the memory of each GPU is used.
-* Each GPU works on the 4 processes, but one of the processes uses much mode memory than the other ones. The gpu computes data on the "fat" process, but as it exchanges data with the other processes, it needs I/O buffers, thus the little quantity of memory used on the gPUs for those processes.
+* Each GPU works on the 4 processes, but one of the processes uses much mode memory than the other ones. The gpu computes data on the "fat" process, but as it exchanges data with the other processes, it needs I/O buffers, thus the little quantity of memory used on the GPUs for those processes.
 * The "fat" process on each GPU runs on a core of the socket the GPU is connected to. 
 
 
