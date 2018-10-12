@@ -11,21 +11,18 @@ To check the job you are currently running, you just have to type:
 
 `placement --checkme`
 
-placement returns the following:file:///home/manu/TMP/checkme1.png
-
+placement returns the following:
 
 [[images/checkme1.png]]
 
-
 This output shows in a semi-graphical way the placement of your job:
-* The first column shows letters affected to processes: there is one letter/process. This letter is also affected to the threads belonging to this process.
-* The second column shows the Process Id (as shown using the commands `ps` or `top`
+* The first column shows letters affected to processes: there is one letter per process. This letter is also affected to the threads belonging to this process.
+* The second column shows the Process Id (as shown using the commands `ps` or `top`)
 * The third columns shows the Threads Id, and the threads belonging to the same process are grouped in consecutive lines.
-* The other two columns symbolize both sockets. You even see the cores numbering (top of figure)
+* The other two columns symbolize both sockets. You even see the cores numbering (top of figure. Here we have 2 sockets, 18 cores each)
 * The last two columns show the CPU utilization of each thread, as well as the memory used.
-There is one line/thread, the threads belonging to the same process are grouped together.
 
-Furthermore, placement warns you about several tasks overlapping, i.e. several tasks (or processes) use the same cores. You see here that the CPU utilization is not very good (< 50%), as each CPU is shared by two processes.
+There is one line per thread, the threads belonging to the same process are grouped together.
 
 ## Checking my job, with process memory consumption
 To check also the memory placement, type:
