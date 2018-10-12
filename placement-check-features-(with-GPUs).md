@@ -1,0 +1,1 @@
+Placement may check jobs running on servers equipped with GPUs
