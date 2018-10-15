@@ -14,25 +14,36 @@ To execute the commands explained in the page "placement control features", you 
 
 ### Installing for a quick test:
 
-cd to the placement directory then:
-`yes Y | ./install.sh
-cd ~/placement/bin
-cp placement-dist placement
-chmod a+rx placement`
+Change to the directory where you extracted placement, then:
 
-`placement` is a little bash script. You should edit this script, just to be sure that python is correctly called for you environment (the command is python3, however you can change it if necessary)
+    yes Y | ./install.sh
+    cd ~/placement/bin
+    cp placement-dist placement
+    chmod a+rx placement
+
+the file `placement` is a little bash script, it setups the environment and calls the python program. You should view and if necessary edit this script, just to be sure that python is correctly called for you environment (the default command is `python3`, however you can change it if necessary)
 
 ### Configuring placement on your laptop:
-
 You may copy-and-paste the following:
 
-`cd ~/placement/etc
-cp placement.conf-dist placement.conf
-sed --in-place -e "s/HOSTNAME/$(hostname -s)/" placement.conf
-Install placement as explained in INSTALL.txt, then edit the configuration file 
-(`$PLACEMENT_ROOT/etc/placement.conf`) and put at the end of the file:
+    cd ~/placement/etc
+    cp placement.conf-dist placement.conf
+    sed --in-place -e "s/HOSTNAME/$(hostname -s)/" placement.conf
 
-`laptop_hostname:    vendor1`
+### Calling placement
+To be able to call placement conveniently, the easiest is to soft-link it from a directory in the path.
+If the directory ~/bin is in your path, you could then do:
+    cd ~/bin
+    ln -s ../placement/bin/placement
 
-where laptop_hostname should be replaced by your laptop hostname.
-For `placement`, your laptop is now a server with two sockets, each socket having 10 cores with hyperthreading (2 threads/core).
+### Verifying that everything is OK
+Just try this:
+    placement --hardware
+You should get:
+    Current architecture = readthedoc (2 sockets/node, 18 cores/socket, 2 threads/core (hyperthreading on), 32768 Mb/socket, EXCLUSIVE)
+
+## Uninstalling placement
+To uninstall placement, you just have to remove the soft link and the directory:
+
+    rm ~/bin/placement
+    rm -rf ~/placement
