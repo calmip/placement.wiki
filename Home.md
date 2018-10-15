@@ -46,7 +46,7 @@ Just try this:
 ### Reading the doc:
 Of course, everything is in this wiki.... but you have also inline documentation:
 
-Asking for qwick help:
+Asking for quick help:
 
     $ placement --help
 
