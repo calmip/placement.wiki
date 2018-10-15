@@ -1,4 +1,4 @@
-# Planning the placement of your job
+# Planning the placement of your hybrid (mpi/openmp) job
 The first commands described here are useful to help you choose the best placement configuration for your application.  They are "visual", and useful for the humans.
 
 ## First run
@@ -138,4 +138,39 @@ Then with a numactl output: you can see the numactl switches placement will send
     --physcpubind=7-13
     --physcpubind=18-24
     --physcpubind=25-31
+
+# Working with single process and multithreaded jobs
+All jobs are not multi processes. If you job is only openMp based, you can control the placement using environment variables. placement can still be used in this case:
+
+Suppose our program uses 30 threads and we would like to execute it on our 36-cores server. We can specify the placement of the threads using environement variables, the value of can be computed by placement:
+
+## For the humans:
+
+    $ placement 1 30 --ascii
+      S0---------------- S1---------------- 
+    P AAAAAAAAAAAAAAA... AAAAAAAAAAAAAAA... 
+
+## For the gnu compilers:
+
+    $ eval $(placement 1 30 --gnu_affinity)
+
+equates to:
+
+    $ eval export GOMP_CPU_AFFINITY="0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32"
+
+## For the intel compilers:
+
+    $ eval $(placement 1 30 --intel_affinity)
+
+equates to:
+
+    $ eval export KMP_AFFINITY="granularity=fine,explicit,proclist=[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32]"
+
+We even can use the --verbose switch, which will produce verbose output often useful for debug:
+
+    $ eval $(placement 1 30 --intel_affinity --verbose)
+
+equates to:
+
+    $ export KMP_AFFINITY="granularity=fine,explicit,proclist=[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32],verbose"
 
