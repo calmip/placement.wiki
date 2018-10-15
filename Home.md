@@ -16,31 +16,43 @@ To execute the commands explained in the page "placement control features", you 
 
 Change to the directory where you extracted placement, then:
 
-    yes Y | ./install.sh
-    cd ~/placement/bin
-    cp placement-dist placement
-    chmod a+rx placement
+    $ yes Y | ./install.sh
+    $ cd ~/placement/bin
+    $ cp placement-dist placement
+    $ chmod a+rx placement
 
 the file `placement` is a little bash script, it setups the environment and calls the python program. You should view and if necessary edit this script, just to be sure that python is correctly called for you environment (the default command is `python3`, however you can change it if necessary)
 
 ### Configuring placement on your laptop:
 You may copy-and-paste the following:
 
-    cd ~/placement/etc
-    cp placement.conf-dist placement.conf
-    sed --in-place -e "s/HOSTNAME/$(hostname -s)/" placement.conf
+    $ cd ~/placement/etc
+    $ cp placement.conf-dist placement.conf
+    $ sed --in-place -e "s/HOSTNAME/$(hostname -s)/" placement.conf
 
 ### Calling placement
 To be able to call placement conveniently, the easiest is to soft-link it from a directory in the path.
 If the directory ~/bin is in your path, you could then do:
-    cd ~/bin
-    ln -s ../placement/bin/placement
+
+    $ cd ~/bin
+    $ ln -s ../placement/bin/placement
 
 ### Verifying that everything is OK
 Just try this:
-    placement --hardware
-You should get:
+
+    $ placement --hardware
     Current architecture = readthedoc (2 sockets/node, 18 cores/socket, 2 threads/core (hyperthreading on), 32768 Mb/socket, EXCLUSIVE)
+
+### Reading the doc:
+Of course, everything is in this wiki.... but you have also inline documentation:
+
+Asking for qwick help:
+
+    $ placement --help
+
+Reading the documentation, it is more or less equivalent to the wiki:
+
+    $ placement --documentation
 
 ## Uninstalling placement
 To uninstall placement, you just have to remove the soft link and the directory:
