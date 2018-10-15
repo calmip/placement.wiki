@@ -55,65 +55,53 @@ Now, back to the 4 tasks, 8 threads version. Yo can request using only the first
     P AAAABBBBCCCCDDDD.. .................. 
     L AAAABBBBCCCCDDDD.. .................. 
 
-But be careful, in compact mode placement ignores the socket boundaries, so you will be able to straadle both sockets:
+But be careful, in compact mode placement ignores the socket boundaries, so you will straddle the sockets:
 
     $ placement 5 8 --ascii-art --mode=compact  --hyper
       S0---------------- S1---------------- 
     P AAAABBBBCCCCDDDDEE EE................ 
     L AAAABBBBCCCCDDDDEE EE................ 
 
-Leaving the compact mode may be a better choice in this case:
 
-    $ placement 5 8 --ascii-art   --hyper
+
+
+
+
+
+
+
+
+
+
+
+ 
+# Controlling the placement for real
+Or course, the previous commands are useful to understand what will happen, but they cannot be used to really start a job. 
+
+## Using srun
+Let's suppose you launch your jobs with ``srun`` (srun is part of the slurm job scheduler). The ``--cpu_bind`` let you describe the placement of every thread with a mask. The good news is that placement can generate the masks for you:
+
+### The placement for humans:
+    $ placement 4 7 --ascii-art  
       S0---------------- S1---------------- 
-    P AAAABBBBCCCC...... DDDDEEEE.......... 
-    L AAAABBBBCCCC...... DDDDEEEE.......... 
+    P AAAAAAABBBBBBB.... CCCCCCCDDDDDDD.... 
 
+### The same placement for srun:
+    $ placement 4 7 
+    --cpu_bind=mask_cpu:0x7f,0x3f80,0x1fc0000,0xfe000000
 
+A mask corresponding to the wanted placement is generated for each process.
 
+### Launching a program with a good placement
+If you are used to launch your program with:
+    srun my_program
 
-
+You just have to write now:
+    srun $(placement 4 7) my_program
 
 
 **WORK IN PROGRESS !!!**
 
-
-
-
-
-
-```
-$ placement 8 4 --ascii-art --hyper --mode=scatter_block
-  S0-------- S1-------- 
-P AAAAEEEE.. BBBBFFFF..
-L CCCCGGGG.. DDDDHHHH..
-```
-In compact mode, we try to minimize the number of sockets used:
-```
-$ placement 5 4 --ascii-art --hyper --mode=compact
-  S0-------- S1-------- 
-P AABBCCDDEE .......... 
-L AABBCCDDEE .......... 
-```
-In compact mode, you can also consider that the hyperthreading is just an economic way of getting ore cores, without bothering about distinction between logical versus physical cores:
-
-```
-$ placement 6 4 --ascii-art --hyper --mode=compact --hyper_as
-  S0-------- S1-------- 
-P AAAABBBBCC FFFF...... 
-L CCDDDDEEEE .......... 
-``` 
-## Controlling the placement when launching jobs
-Or course, the previous commands are useful to understand what will happen, but they cannot be used to really start a job. Let's suppose that your want to run a job with 8 tasks, 4 threads/task, in scatter (default) mode.
-
-### Using srun
-srun is a program belonging to slurm, it is used to launch programs:
-```
-$ placement 8 4 --srun
---cpu_bind=mask_cpu:0x300003,0xc0000c,0x3000030,0xc0000c0,0xc0000c00,0x300003000,0xc0000c000,0x3000030000
-```
-Launching the program with the correct srun option is thus as easy as:
-```srun $(placement 8 4 --srun) my_program```
 
 ### Using numactl
 ```
