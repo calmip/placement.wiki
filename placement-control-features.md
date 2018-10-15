@@ -1,61 +1,86 @@
-# How to do a quick test ?
-
-This page explains how to do a quick test to see if placement can be interesting for you. You do not need a supercomputer to execute the commands described here, just your (gnu/linux) laptop is enough !
-
-## Configuring placement on your laptop:
-
-Install placement as explained in INSTALL.txt, then edit the configuration file 
-(`$PLACEMENT_ROOT/etc/placement.conf`) and put at the end of the file:
-
-`laptop_hostname:    vendor1`
-
-where laptop_hostname should be replaced by your laptop hostname.
-For `placement`, your laptop is now a server with two sockets, each socket having 10 cores with hyperthreading (2 threads/core).
+# Planning the placement of your job
+The first commands described here are useful to help you choose the best placement configuration for your application.  The are "visual", and useful for the humans.
 
 ## First run
-Imagine you want to run a job with 4 tasks, each task has 4 threads. How to place the threads on the cores ?
+If you installed and configured placement as explained on the wiki homepage, you "are running" on a 2 18 cores sockets machine.
+Imagine you want to run a job with 4 tasks, each task having 7 threads. Thus you'll use 28 cores, but which cores should be used ?
+Placement may help you:
 
-```
-$ placement 4 4 --ascii-art
-  S0-------- S1-------- 
-P AAAABBBB.. CCCCDDDD..
-```
+    $ placement 4 7 --ascii-art
+      S0---------------- S1---------------- 
+    P AAAAAAABBBBBBB.... CCCCCCCDDDDDDD.... 
 
 ## One more task ?
-With 5 tasks and 4 threads, you get the following:
-```
-$ placement 5 4 --ascii-art
-ERROR - One task is straddling two sockets ! Please lower the number of tasks/node, max is 4
-```
+8 cores are not used, let's try to run 5 tasks on our server:
 
-In "scatter mode" (the default), placement does not let you put one task straddling between several sockets. 
-However you can force him to do so:
-```
-$ placement 4 4 --ascii-art --mode=compact
-  S0-------- S1-------- 
-P AAAABBBBCC CCDDDDEEEE
-```
+    $ placement 5 7 --ascii-art
+    PLACEMENT_ERROR_FOUND
+    PLACEMENT ERROR - One task is straddling two sockets ! Please lower the number of tasks/node, max is 4
 
-In "compact mode", the socket boundaries are ignored.
+Oups ! placement refuses to introduce one more task, because straddling two sockets is not good practice.
 
-## Using hyperthreading
-You can add processes, even in scatter mode, if you accept using hyperthreading:
-```
-$ placement 5 4 --ascii-art --hyper
-  S0-------- S1-------- 
-P AABBCC.... DDEE...... 
-L AABBCC.... DDEE......
-```
-Processes are grouped to let them use as few physical cores as possible.
+## Still one more task ?
+However the hyperthreading is activated, so if we have 36 physical cores, we also have 72 logical cores. So, let's try with 6 tasks:
 
-You can group the tasks in a different way, using 4 physical cores per task and affecting two different tasks to both threads of a physical core:
-```
-$ placement 5 4 --ascii-art --hyper --mode=scatter_block
-  S0-------- S1-------- 
-P AAAAEEEE.. BBBB...... 
-L CCCC...... DDDD......
-```
-With 8 tasks:
+    $ placement 6 7 --ascii-art --hyper
+    PLACEMENT_ERROR_FOUND
+    PLACEMENT ERROR - cpus_per_task (7) => should be a multiple of threads_per_core (2)
+
+Placement still refuses our request, but for another reason: it will try to dispatch a task between physical and logical cores, but he refuses to do this if the task has an odd number of tasks.
+
+## One more thread per task
+
+So, let's try with 8 threads per task:
+
+    $ placement 6 8 --ascii-art --hyper
+      S0---------------- S1---------------- 
+    P AAAABBBBCCCC...... DDDDEEEEFFFF...... 
+    L AAAABBBBCCCC...... DDDDEEEEFFFF...... 
+
+Processes are grouped to use as less physical cores as possible.
+
+## Some other placements
+
+You can group the tasks in a different way, using 8 physical cores per task and affecting two different tasks to both core threads of a physical core:
+
+    $ placement 6 8 --ascii-art --hyper --mode=scatter_block
+      S0---------------- S1---------------- 
+    P AAAAAAAAEEEEEEEE.. BBBBBBBBFFFFFFFF.. 
+    L CCCCCCCC.......... DDDDDDDD.......... 
+
+Now, back to the 4 tasks, 8 threads version. Yo can request using only the first socket:
+
+    $ placement 4 8 --ascii-art  --mode=compact --hyper
+      S0---------------- S1---------------- 
+    P AAAABBBBCCCCDDDD.. .................. 
+    L AAAABBBBCCCCDDDD.. .................. 
+
+But be careful, in compact mode placement ignores the socket boundaries, so you will be able to straadle both sockets:
+
+    $ placement 5 8 --ascii-art --mode=compact  --hyper
+      S0---------------- S1---------------- 
+    P AAAABBBBCCCCDDDDEE EE................ 
+    L AAAABBBBCCCCDDDDEE EE................ 
+
+Leaving the compact mode may be a better choice in this case:
+
+    $ placement 5 8 --ascii-art   --hyper
+      S0---------------- S1---------------- 
+    P AAAABBBBCCCC...... DDDDEEEE.......... 
+    L AAAABBBBCCCC...... DDDDEEEE.......... 
+
+
+
+
+
+
+
+**WORK IN PROGRESS !!!**
+
+
+
+
+
 
 ```
 $ placement 8 4 --ascii-art --hyper --mode=scatter_block
