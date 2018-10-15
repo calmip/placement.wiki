@@ -90,8 +90,26 @@ You just have to write now:
 
     srun $(placement 4 7) my_program
 
-### Using numactl
-```
+## Using numactl
+placement is useful also when slurm is not installed. 
+
+### Asking for correct reservation:
+You can use placement with the command numactl. Considering the same example as above, you can ask for a numactl switch:
+
+    $ placement 4 7 --numactl
+    --physcpubind=0-6,7-13,18-24,25-31
+
+So, you could start your program with the following command:
+
+    $ numactl $(placement 4 7 --numactl) my_program
+
+This command attributes to the running program the cores you asked for in the numactl command. However, this reservation is for the complete set of threads: you cannot specify that cores 0-6 are affected to the rank 0 process, cores 7-13 are affected to the rank 1 process, etc. 
+
+### Controlling the placement at the rank scale:
+It is possible to go one step further and specify what cores each mpi process should use. 
+    $ placement 4 7 
+    --cpu_bind=mask_cpu:0x7f,0x3f80,0x1fc0000,0xfe000000
+
 $ placement 8 4 --numactl
 --physcpubind=0-1,20-21,2-3,22-23,4-5,24-25,6-7,26-27,10-11,30-31,12-13,32-33,14-15,34-35,16-17,36-37
 ```
