@@ -1,5 +1,5 @@
 # Planning the placement of your job
-The first commands described here are useful to help you choose the best placement configuration for your application.  The are "visual", and useful for the humans.
+The first commands described here are useful to help you choose the best placement configuration for your application.  They are "visual", and useful for the humans.
 
 ## First run
 If you installed and configured placement as explained on the wiki homepage, you "are running" on a 2 18 cores sockets machine.
@@ -62,19 +62,6 @@ But be careful, in compact mode placement ignores the socket boundaries, so you 
     P AAAABBBBCCCCDDDDEE EE................ 
     L AAAABBBBCCCCDDDDEE EE................ 
 
-
-
-
-
-
-
-
-
-
-
-
-
- 
 # Controlling the placement for real
 Or course, the previous commands are useful to understand what will happen, but they cannot be used to really start a job. 
 
@@ -82,11 +69,13 @@ Or course, the previous commands are useful to understand what will happen, but 
 Let's suppose you launch your jobs with ``srun`` (srun is part of the slurm job scheduler). The ``--cpu_bind`` let you describe the placement of every thread with a mask. The good news is that placement can generate the masks for you:
 
 ### The placement for humans:
+
     $ placement 4 7 --ascii-art  
       S0---------------- S1---------------- 
     P AAAAAAABBBBBBB.... CCCCCCCDDDDDDD.... 
 
 ### The same placement for srun:
+
     $ placement 4 7 
     --cpu_bind=mask_cpu:0x7f,0x3f80,0x1fc0000,0xfe000000
 
@@ -101,20 +90,11 @@ You just have to write now:
 
     srun $(placement 4 7) my_program
 
-**WORK IN PROGRESS !!!**
-
-### Modifying your sbatch scripts
-If you have written a sbatch script with correct reservations, you should have the following headers at top of script:
-
-#SBATCH --taks
-
-
-
 ### Using numactl
 ```
 $ placement 8 4 --numactl
 --physcpubind=0-1,20-21,2-3,22-23,4-5,24-25,6-7,26-27,10-11,30-31,12-13,32-33,14-15,34-35,16-17,36-37
 ```
-This time launching the program is wirtten as follows:
+This time launching the program is written as follows:
 ```numactl $(placement 8 4 --numactl) my_program```
 
