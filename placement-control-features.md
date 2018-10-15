@@ -94,13 +94,20 @@ A mask corresponding to the wanted placement is generated for each process.
 
 ### Launching a program with a good placement
 If you are used to launch your program with:
+
     srun my_program
 
 You just have to write now:
+
     srun $(placement 4 7) my_program
 
-
 **WORK IN PROGRESS !!!**
+
+### Modifying your sbatch scripts
+If you have written a sbatch script with correct reservations, you should have the following headers at top of script:
+
+#SBATCH --taks
+
 
 
 ### Using numactl
