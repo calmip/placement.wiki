@@ -1,5 +1,6 @@
 # what is `placement` ?
 `placement` is a python program (python3 required), you can install it on a gnu/linux based application server on an a supercalculator. `placement` can help you controlling and checking the placement of the threads and processes on the cores of the processor
+
 **You do not need to be root to install `placement`**
 
 ## `placement` has two goals:
@@ -30,8 +31,8 @@ You may copy-and-paste the following:
     $ sed --in-place -e "s/HOSTNAME/$(hostname -s)/" placement.conf
 
 ### Calling placement
-To be able to call placement conveniently, the easiest is to soft-link it from a directory in the path.
-If the directory ~/bin is in your path, you could then do:
+To be able to call `placement` conveniently, the easiest is to soft-link it from a directory in the path.
+If the directory `~/bin` is in your path, you could then do:
 
     $ cd ~/bin
     $ ln -s ../placement/bin/placement
@@ -41,6 +42,8 @@ Just try this:
 
     $ placement --hardware
     Current architecture = readthedoc (2 sockets/node, 18 cores/socket, 2 threads/core (hyperthreading on), 32768 Mb/socket, EXCLUSIVE)
+
+NOTE: As we are using a "fake" server, the result should be exactly what is shown above. ie your fake server really has 2 sockets, 18 cores each,  and 32 Gb memory
 
 ### Reading the doc:
 Of course, everything is in this wiki.... but you have also inline documentation:
