@@ -22,7 +22,10 @@ This output shows in a semi-graphical way the placement of your job:
 * The other two columns symbolize both sockets. You even see the cores numbering (top of figure. Here we have 2 sockets, 18 cores each)
 * The last two columns show the CPU utilization of each thread, as well as the memory used.
 
-There is one line per thread, the threads belonging to the same process are grouped together.
+**NOTES:**
+1.There is one line per thread, the threads belonging to the same process are grouped together.
+2. The memory is displayed in percentage of the **node memory**
+3. If a process has several threads, the memory displayed is the memory used **by the process**, not by the thread
 
 ## Checking my job, with process memory consumption
 To check also the memory placement, type:
