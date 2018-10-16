@@ -131,6 +131,8 @@ So the section will look like:
 
 The names my_vendor, another_vendor, etc. should reflect the architectures declared in the first section.
 
+# Upgrading `placement`
+To upgrade `placement`, simply install it again. The files: `bin/placement` and `etc/placement.conf` will **not** be overwritten by the installation script, so that your configuration is kept intact.
 
 
 
