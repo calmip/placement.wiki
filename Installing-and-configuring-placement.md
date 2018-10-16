@@ -64,8 +64,14 @@ Go now to the `placement` `etc directory`, and create a new `placement.conf` fil
 
 `placement.conf` contains the description of your cluster or server, so you must edit the file and modify it yourself. The file contains two sections:
 
-### First section: specifying the architecture:
+### First section: specifying the architecture.
 The first section is used to describe the machines you have. If your cluster is perfectly homogeneous, you will have only one entry in this section. If you have two node types, you'll have two entries, etc.
+
+You must choose a name for the section:
+
+    [my_vendor]
+
+Then you describe the architecture my_vendor:
 
 * **SOCKETS_PER_NODE**: the number of sockets in the node (often 2)
 * **CORES_PER_SOCKET**: The number of physical cores in each socket
@@ -75,7 +81,7 @@ The first section is used to describe the machines you have. If your cluster is 
 * **IS_SHARE**: True/False **Only False is supported yet !** 
 * **ADDRESSING**: Numactl is the only supported value if this optional parameter is specified. See under for the details
 
-### ADDRESSING:
+#### ADDRESSING:
 The cores numbering scheme differs between vendors. The numbering scheme is shown by the command:
     $ numactl --hardware
 
@@ -100,5 +106,21 @@ there are several numbering schemes, as shown here (only some lines are shown):
     node 1 cpus: 1 3 5 7 9 11 13 15 17 19 21 23 25 27 29 31
     ...
 
-If the parameter `ADDRESSING: numactl` is specified, `placement` will execute during its initialization step `numactl --hardware` to know the numbering scheme. If this parameter is not specified, it is supposed that the cores numbering obey to the scheme n°1. You can execute` numactl --hardware` to know your numbering scheme, however if you do not know the safest is to specify this parameter.
+If the parameter `ADDRESSING: numactl` is specified, `placement` will execute during its initialization step `numactl --hardware` to know the numbering scheme. If this parameter is not specified, it is supposed that the cores numbering obey to the scheme n°1. 
+
+### Second section: affecting the nodes to their architectures
+In this section, we declare the nodes (from their names) and tell placement what is their architecture.
+
+As in a hpc cluster you generally have a lot of homogeneous nodes, we declare their names in a very concise way:
+
+    node[1-100] means node0, node1, ..., node10, ..., node100
+    node[001-100] means node001, node002, ...
+
+So the section will look like:
+    [hosts]
+    node[1-100]: my_vendor
+    node[101-110]: another_vendor
+
+
+
 
