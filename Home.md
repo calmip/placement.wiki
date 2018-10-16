@@ -65,3 +65,10 @@ To uninstall `placement`, you just have to remove the soft link and the director
 
     rm ~/bin/placement
     rm -rf ~/placement
+
+# Contributing to `placement`
+Even if placement can be used in a production context, it is also a "work in progress". Every contribution will be welcomed !
+
+We need contributors for adding support for more job schedulers (only slurm is supported yet). We need also contributors for adding support for more processors: only processors with 2 threads/core are supported yet...
+
+Do not hesitate to contact us if you are interested !
