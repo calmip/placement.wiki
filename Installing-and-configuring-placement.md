@@ -67,9 +67,16 @@ Go now to the `placement` `etc directory`, and create a new `placement.conf` fil
 ### First section: specifying the architecture.
 The first section is used to describe the machines you have. If your cluster is perfectly homogeneous, you will have only one entry in this section. If you have two node types, you'll have two entries, etc.
 
-You must choose a name for the section:
+You must choose a name for the section (my_vendor), then you describe the architecture my_vendor:
 
     [my_vendor]
+    SOCKETS_PER_NODE : 2
+    CORES_PER_SOCKET : 8
+    HYPERTHREADING   : True
+    THREADS_PER_CORE : 2
+    MEM_PER_SOCKET   : 32000
+    IS_SHARE         : False
+    ADDRESSING       : Numactl
 
 Then you describe the architecture my_vendor:
 
@@ -117,9 +124,12 @@ As in a hpc cluster you generally have a lot of homogeneous nodes, we declare th
     node[001-100] means node001, node002, ...
 
 So the section will look like:
+
     [hosts]
     node[1-100]: my_vendor
     node[101-110]: another_vendor
+
+The names my_vendor, another_vendor, etc. should reflect the architectures declared in the first section.
 
 
 
